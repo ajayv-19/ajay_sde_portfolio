@@ -80,7 +80,7 @@ const ProjectContent = ({
           alt="project_image"
           className="w-full h-full object-cover rounded-2xl"
         />
-        <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
+        <div className="absolute inset-0 flex justify-end items-start gap-2 m-3 card-img_hover">
           {source_code_link && !isFigma && (
             <a
               href={source_code_link}
@@ -96,7 +96,19 @@ const ProjectContent = ({
               />
             </a>
           )}
-          {isFigma && source_code_link && (
+          {publication_link && !isFigma && (
+            <a
+              href={publication_link}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="black-gradient w-10 h-10 rounded-full flex justify-center items-center"
+              title="View on Play Store / App Store"
+            >
+              <span className="text-white text-xs font-bold">📱</span>
+            </a>
+          )}
+          {isFigma && source_code_link && !publication_link && (
             <a
               href={source_code_link}
               target="_blank"

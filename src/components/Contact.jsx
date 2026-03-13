@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import React, { useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
@@ -16,6 +16,12 @@ const Contact = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState({ show: false, type: "success", message: "" });
+
+  const showToastMessage = (type, message) => {
+    setToast({ show: true, type, message });
+    setTimeout(() => setToast((t) => ({ ...t, show: false })), 4000);
+  };
 
   const handleChange = (e) => {
     const { target } = e;
@@ -32,11 +38,11 @@ const Contact = () => {
 
     // Validation for empty fields
     if (!form.email.trim()) {
-      alert("Please enter your email.");
+      showToastMessage("error", "Please enter your email.");
       return;
     }
     if (!form.message.trim()) {
-      alert("Please enter a message.");
+      showToastMessage("error", "Please enter a message.");
       return;
     }
 
@@ -72,26 +78,97 @@ const Contact = () => {
         (result) => {
           console.log("EmailJS success:", result);
           setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
-
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
+          showToastMessage("success", "Thank you. I will get back to you as soon as possible.");
+          setForm({ name: "", email: "", message: "" });
         },
         (error) => {
           console.error("EmailJS error:", error);
           setLoading(false);
-          alert("Ahh, something went wrong. Please try again.");
+          showToastMessage("error", "Something went wrong. Please try again.");
         }
       );
   };
 
   return (
-    <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-    >
+    <>
+      {/* Toast / Modal */}
+      <AnimatePresence>
+        {toast.show && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            onClick={() => setToast((t) => ({ ...t, show: false }))}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+              className="green-pink-gradient p-[1px] rounded-2xl shadow-2xl shadow-primary max-w-md w-full"
+            >
+              <div className="bg-tertiary rounded-2xl px-8 py-8 flex flex-col items-center text-center">
+                <div
+                  className={`w-16 h-16 rounded-full flex items-center justify-center mb-5 ${
+                    toast.type === "success"
+                      ? "bg-emerald-500/20"
+                      : "bg-red-500/20"
+                  }`}
+                >
+                  {toast.type === "success" ? (
+                    <svg
+                      className="w-8 h-8 text-[#00cea8]"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  ) : (
+                    <svg
+                      className="w-8 h-8 text-red-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  )}
+                </div>
+                <h4 className="text-white font-bold text-xl mb-2">
+                  {toast.type === "success" ? "Message sent!" : "Oops!"}
+                </h4>
+                <p className="text-secondary text-[15px] leading-relaxed mb-6">
+                  {toast.message}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setToast((t) => ({ ...t, show: false }))}
+                  className="py-2.5 px-6 rounded-xl bg-white/10 text-white font-medium hover:bg-white/20 transition-colors outline-none border-none"
+                >
+                  Got it
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div
+        className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
+      >
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
         className="flex-[0.75] bg-black-100 p-8 rounded-2xl"
@@ -157,6 +234,7 @@ const Contact = () => {
 
       </motion.div>
     </div>
+    </>
   );
 };
 

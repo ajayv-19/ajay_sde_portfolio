@@ -92,19 +92,19 @@ export const navLinks = [
 
 const services = [
   {
-    title: "Backend & Microservices",
+    title: "Full stack Development",
     icon: backend,
   },
   {
-    title: "Full-Stack Developer",
+    title: "Mobile Application (iOS and Android)",
     icon: web,
   },
   {
-    title: "Cloud & DevOps",
+    title: "Cloud and Devops",
     icon: docker,
   },
   {
-    title: "AI/ML & Data",
+    title: "AI and ML",
     icon: creator,
   },
 ];
@@ -240,15 +240,16 @@ const projects = [
   {
     name: "ALIVE: Cancer Prevention Training",
     description:
-      "Web-based training app for firefighter cancer awareness, combining interactive digital resources, quizzes, and multimedia scenarios to teach how to recognize and reduce occupational cancer risks.",
+      "Mobile training app (Android & iOS) for firefighter cancer awareness, published on Google Play and the App Store. Combines interactive digital resources, quizzes, and multimedia scenarios to teach how to recognize and reduce occupational cancer risks.",
     tags: [
-      { name: "html5", color: "blue-text-gradient" },
-      { name: "css3", color: "green-text-gradient" },
-      { name: "javascript", color: "pink-text-gradient" },
-      { name: "php", color: "orange-text-gradient" },
+      { name: "android", color: "blue-text-gradient" },
+      { name: "ios", color: "green-text-gradient" },
+      { name: "mobile", color: "pink-text-gradient" },
+      { name: "training", color: "orange-text-gradient" },
     ],
     image: cancerProject,
     source_code_link: "https://github.com/ajayv-19/alive-cancer",
+    publication_link: "https://play.google.com/store/apps/details?id=com.nyu.alive.cancer",
     isFigma: false,
   },
   {
