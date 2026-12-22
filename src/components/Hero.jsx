@@ -160,7 +160,7 @@ const Hero = () => {
         {/* Download CV - opens resume on Google Drive */}
         <div className="flex justify-center w-full">
           <a
-            href="https://drive.google.com/uc?export=download&id=1crEMAgABOxGEwBty07XfpVkZyuFGhILN"
+            href="https://drive.google.com/uc?export=download&id=1XBx3XnTsOMRdCXjzsom4ykF9QgqaGdwV"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-purple-600 hover:bg-purple-700 hover:scale-110 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-all duration-300 text-md"
